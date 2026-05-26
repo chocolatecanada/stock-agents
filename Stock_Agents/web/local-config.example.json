@@ -1,0 +1,4 @@
+{
+  "tokenFile": "C:\\path\\to\\refresh_token.txt",
+  "authEndpoint": "https://login.example.com/oauth2/token"
+}

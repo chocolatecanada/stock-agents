@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: diagnosis-my-stock-mobile
+    runtime: node
+    rootDir: mobile_app
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: HUNTER_AUTH_ENDPOINT
+        value: https://login.questrade.com/oauth2/token
+      - key: HOST
+        value: 0.0.0.0
+      - key: HUNTER_REFRESH_TOKEN
+        sync: false
+      - key: APP_INVITE_CODE
+        sync: false

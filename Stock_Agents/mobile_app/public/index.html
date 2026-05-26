@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Diagnosis_My_Stock</title>
+    <meta name="theme-color" content="#0f766e" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/icon.svg" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="workspace">
+        <div class="topbar">
+          <div>
+            <h1>Diagnosis_My_Stock</h1>
+          </div>
+          <div class="top-actions">
+            <button class="install-button" id="installButton" type="button" hidden>
+              Install
+            </button>
+            <div class="badge" id="statusBadge">Ready</div>
+          </div>
+        </div>
+
+        <form class="scan-form" id="scanForm">
+          <label class="invite-field">
+            <span>Invite code</span>
+            <input
+              id="inviteInput"
+              name="inviteCode"
+              type="password"
+              autocomplete="one-time-code"
+              placeholder="Required if sharing"
+            />
+          </label>
+
+          <label>
+            <span>Symbol</span>
+            <input
+              id="symbolInput"
+              name="symbol"
+              placeholder="BITI"
+              autocomplete="off"
+              spellcheck="false"
+              required
+            />
+          </label>
+
+          <label>
+            <span>Strong gap</span>
+            <input
+              id="thresholdInput"
+              name="strongGapThreshold"
+              type="number"
+              min="0"
+              max="10"
+              step="0.01"
+              value="0.10"
+            />
+          </label>
+
+          <button id="scanButton" type="submit">Run scan</button>
+        </form>
+
+        <section class="summary" id="summary" hidden>
+          <div>
+            <p class="label">Last trade</p>
+            <strong id="priceValue">-</strong>
+          </div>
+          <div>
+            <strong id="verdictValue">-</strong>
+          </div>
+        </section>
+
+        <section class="results">
+          <table>
+            <thead>
+              <tr>
+                <th>Timeframe</th>
+                <th>Description</th>
+                <th>VWAP</th>
+              </tr>
+            </thead>
+            <tbody id="resultsBody">
+              <tr>
+                <td colspan="3" class="empty">Enter a ticker and run a scan.</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <p class="notice">
+          Discipline: If a stock surges in one day, lock in gains and avoid greed.
+        </p>
+      </section>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

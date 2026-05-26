@@ -1,0 +1,6 @@
+web/local-config.json
+mobile_app/local-config.json
+refresh_token.txt
+hunter_agent/
+__pycache__/
+*.pyc
